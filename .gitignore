@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java / Spring Boot
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# H2 database files
+data/
+**/data/
+*.mv.db
+*.trace.db
+
+# React / Node
+node_modules/
+dist/
+build/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+*.iml
+
+# Temporary files
+*.tmp
+*.swp
