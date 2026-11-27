@@ -1,6 +1,8 @@
 // CivicFlow AI - Enterprise REST Client
+// API_BASE reads from env var in production builds (set by Netlify)
+// Falls back to '/api' for local dev (proxied by Vite)
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 /**
  * Handle API responses with robust error parsing

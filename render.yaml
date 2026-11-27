@@ -1,0 +1,24 @@
+# Render.com deployment manifest for CivicFlow AI Backend
+# https://render.com/docs/yaml-spec
+
+services:
+  - type: web
+    name: civicflow-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    rootDir: backend
+    plan: free
+    region: oregon
+
+    # Environment variables (set ALLOWED_ORIGIN after frontend is deployed)
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: ALLOWED_ORIGIN
+        value: "*"
+        # TODO: After Netlify deploy, update this to your Netlify URL e.g.:
+        # value: https://civicflow-ai.netlify.app
+
+    # Health check
+    healthCheckPath: /api/dashboard/stats

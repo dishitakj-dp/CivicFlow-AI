@@ -1,0 +1,14 @@
+# Netlify deployment config for CivicFlow AI Frontend
+[build]
+  base      = "frontend"
+  command   = "npm run build"
+  publish   = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA redirect — all routes serve index.html (React Router handles routing)
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
