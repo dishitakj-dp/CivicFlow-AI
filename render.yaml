@@ -16,9 +16,7 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
       - key: ALLOWED_ORIGIN
-        value: "*"
-        # TODO: After Netlify deploy, update this to your Netlify URL e.g.:
-        # value: https://civicflow-ai.netlify.app
+        value: "https://civicflow-ai-potm.netlify.app"
 
     # Health check
     healthCheckPath: /api/dashboard/stats
